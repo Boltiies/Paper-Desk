@@ -9,3 +9,8 @@
 {"coin": "DOT", "rsi": 19.2, "trend": -20.14, "price": 0.694, "usd": 54.05, "t": "2026-11-15 01:26", "kind": "buy"}
 {"coin": "SHIB", "rsi": 23.4, "trend": -13.79, "price": 3.79e-06, "usd": 54.05, "t": "2026-11-15 01:26", "kind": "buy"}
 {"coin": "LTC", "rsi": 24.0, "trend": -19.32, "price": 40.629, "usd": 52.85, "t": "2026-11-21 01:30", "kind": "buy"}
+{"coin": "AAVE", "rsi": 24.3, "trend": -22.34, "price": 76.98, "usd": 48.12, "t": "2026-12-05 07:55", "kind": "buy"}
+{"coin": "ATOM", "rsi": 23.8, "trend": -17.48, "price": 0.9804, "usd": 48.12, "t": "2026-12-05 07:55", "kind": "buy"}
+{"coin": "AVAX", "rsi": 22.8, "trend": -19.38, "price": 5.453, "usd": 48.12, "t": "2026-12-05 07:55", "kind": "buy"}
+{"coin": "SUI", "rsi": 24.0, "trend": -19.5, "price": 0.5631, "usd": 48.12, "t": "2026-12-05 07:55", "kind": "buy"}
+{"coin": "XLM", "rsi": 21.1, "trend": -18.5, "price": 0.10594, "usd": 48.12, "t": "2026-12-05 07:55", "kind": "buy"}
