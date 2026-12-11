@@ -164,4 +164,9 @@ holding each coin and writes **BACKTEST.md**:
   above its 50-day average), with its own basket started the same day. It trades about
   10 times a year per coin, so it gives faster feedback, but its backtest was weaker
   (median coin-year about flat). Results in **PAPER-COINBASE-MA.md**.
+  A third $1,000 (started Dec 10, 2026) runs trend-aware RSI dip-buying: same as the
+  first, but a coin under its 200-day average must drop below RSI 20 (not 25) before
+  it buys. In the 2021-2026 backtest it was positive every year with about a third of
+  the drawdown; stop-losses and a strict trend filter were tested too and did worse.
+  Results in **PAPER-COINBASE-RSI2.md**.
   Paper only: no Coinbase account or keys.

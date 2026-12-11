@@ -9,6 +9,12 @@ Strategies (--strategy):
   ma   Moving-average cross: hold a coin while its 10-day average is above its 50-day
        average. Trades about 10 times a year per coin. Weaker in backtests (median
        coin-year slightly negative) but gives feedback much faster.
+  rsi2 Trend-aware RSI dip-buying: same as rsi, but when a coin is below its 200-day
+       average (a downtrend) it waits for a deeper dip, RSI below 20, before buying.
+       Added Dec 10, 2026 after RSI dip-buying kept buying through the November crash.
+       Backtest 2021-2026: positive in all six years (plain rsi: four), about the same
+       average return, worst drop about a third as deep. Thresholds 20-23 all looked
+       similar, so 20 is not a knife-edge pick. Picked with hindsight: watch it live.
 
 Runs once a day right after the Coinbase data download:
   - Strategy wallet ($1,000): each coin has an equal slot (1/N of the wallet).
@@ -16,10 +22,12 @@ Runs once a day right after the Coinbase data download:
   - Fills use the latest hourly close, minus 0.95% per trade (Coinbase US taker fee
     plus slippage).
 rsi writes PAPER-COINBASE.md (state in data-cex/paper/);
+rsi2 writes PAPER-COINBASE-RSI2.md (state in data-cex/paper-rsi2/);
 ma writes PAPER-COINBASE-MA.md (state in data-cex/paper-ma/). Each has its own basket.
 
 Run:  python cex/paper.py --strategy rsi
       python cex/paper.py --strategy ma
+      python cex/paper.py --strategy rsi2
 """
 import json, os, sys
 from datetime import datetime, timezone
@@ -31,12 +39,16 @@ import backtest as bt
 
 N, LOW, HIGH, FEE, START_CASH = 14, 25, 65, 0.0095, 1000.0
 FAST, SLOW = 10, 50
+LOW_DOWNTREND, LONG = 20, 200
 STRATS = {
     "rsi": dict(dir="paper", report="PAPER-COINBASE.md", title="RSI dip-buying",
                 rule=f"buy a coin when its daily RSI({N}) closes below {LOW}, sell when it closes above {HIGH}."),
     "ma": dict(dir="paper-ma", report="PAPER-COINBASE-MA.md", title="Moving-average cross",
                rule=f"hold a coin while its {FAST}-day moving average is above its {SLOW}-day moving average; sell when it drops below."),
 }
+STRATS["rsi2"] = dict(dir="paper-rsi2", report="PAPER-COINBASE-RSI2.md", title="Trend-aware RSI dip-buying",
+                      rule=f"buy a coin when its daily RSI({N}) closes below {LOW}, or below {LOW_DOWNTREND} if the coin is under its "
+                           f"{LONG}-day average (a downtrend); sell when RSI closes above {HIGH}.")
 DIR = STATE = REPORT = None
 
 
@@ -66,9 +78,14 @@ def main():
     for c in coins:
         cl = daily[c]["close"]; f, s = cl.rolling(FAST).mean().iloc[-1], cl.rolling(SLOW).mean().iloc[-1]
         trend[c] = (f / s - 1) * 100 if s == s and s > 0 else float("nan")      # % the fast average is above the slow one
-    if a.strategy == "rsi":
+    below = {}
+    for c in coins:
+        cl = daily[c]["close"]; m = cl.rolling(LONG).mean().iloc[-1]
+        below[c] = bool(m == m and cl.iloc[-1] < m)           # in a downtrend (or not enough history: treated as uptrend)
+    line = {c: (LOW_DOWNTREND if a.strategy == "rsi2" and below[c] else LOW) for c in coins}   # buy line per coin
+    if a.strategy in ("rsi", "rsi2"):
         want_out = lambda c: rsi[c] > HIGH
-        want_in = lambda c: rsi[c] < LOW
+        want_in = lambda c: rsi[c] < line[c]
     else:
         want_out = lambda c: not trend[c] > 0
         want_in = lambda c: trend[c] > 0
@@ -118,8 +135,9 @@ def main():
          f"| Closed trades | {len(sells)} | — |"]
     if sells:
         L.append(f"| Win rate | {100*sum(t['pnl'] > 0 for t in sells)/len(sells):.0f}% | — |")
-    ind = (lambda c: f"RSI {rsi[c]:.0f}") if a.strategy == "rsi" else (lambda c: f"{trend[c]:+.1f}%")
-    ind_name = "RSI now" if a.strategy == "rsi" else f"{FAST}d vs {SLOW}d average"
+    isr = a.strategy in ("rsi", "rsi2")
+    ind = (lambda c: f"RSI {rsi[c]:.0f}") if isr else (lambda c: f"{trend[c]:+.1f}%")
+    ind_name = "RSI now" if isr else f"{FAST}d vs {SLOW}d average"
     L += ["", "## Holdings", "", f"| Coin | Bought at | Now | Change | {ind_name} |", "|---|---|---|---|---|"]
     for c, p in sorted(S["pos"].items()):
         L.append(f"| {c} | ${p['entry']:,.6g} | ${price[c]:,.6g} | {100*(price[c]/p['entry']-1):+.1f}% | {ind(c)} |")
@@ -128,15 +146,21 @@ def main():
         L += ["", "## Watch list (RSI now)", "", "Closest to a buy signal first.", "", "| Coin | RSI | Price |", "|---|---|---|"]
         for c in sorted(coins, key=lambda c: rsi[c]):
             L.append(f"| {c} | {rsi[c]:.0f}{' · buy zone' if rsi[c] < LOW else ' · sell zone' if rsi[c] > HIGH else ''} | ${price[c]:,.6g} |")
+    elif a.strategy == "rsi2":
+        L += ["", "## Watch list (RSI now)", "", f"Buy line is {LOW} in an uptrend, {LOW_DOWNTREND} in a downtrend (under the {LONG}-day average). "
+              "Closest to its buy line first.", "", "| Coin | RSI | Trend | Buy line | Price |", "|---|---|---|---|---|"]
+        for c in sorted(coins, key=lambda c: rsi[c] - line[c]):
+            z = " · buy zone" if rsi[c] < line[c] else " · sell zone" if rsi[c] > HIGH else ""
+            L.append(f"| {c} | {rsi[c]:.0f}{z} | {'down' if below[c] else 'up'} | {line[c]} | ${price[c]:,.6g} |")
     else:
         L += ["", f"## Watch list ({FAST}-day vs {SLOW}-day average)", "", "Positive means uptrend (held), negative means downtrend (not held). Closest to flipping first.", "",
               "| Coin | Gap | Price |", "|---|---|---|"]
         for c in sorted(coins, key=lambda c: abs(trend[c]) if trend[c] == trend[c] else 1e9):
             L.append(f"| {c} | {trend[c]:+.1f}% | ${price[c]:,.6g} |")
-    L += ["", "## Recent trades", "", f"| When | Action | Coin | {'RSI' if a.strategy == 'rsi' else 'Gap'} | Price | Result |", "|---|---|---|---|---|---|"]
+    L += ["", "## Recent trades", "", f"| When | Action | Coin | {'RSI' if isr else 'Gap'} | Price | Result |", "|---|---|---|---|---|---|"]
     for t in [t for t in trades if t["kind"] in ("buy", "sell")][-20:][::-1]:
         res = f"{'+' if t['pnl'] > 0 else ''}${t['pnl']:.2f} ({100*t['ret']:+.0f}%)" if t["kind"] == "sell" else f"${t['usd']:.2f}"
-        iv = t.get("rsi") if a.strategy == "rsi" else f"{t.get('trend', 0):+.1f}%"
+        iv = t.get("rsi") if isr else f"{t.get('trend', 0):+.1f}%"
         L.append(f"| {t['t']} | {t['kind']} | {t['coin']} | {iv} | ${t['price']:,.6g} | {res} |")
     open(REPORT, "w").write("\n".join(L) + "\n")
     print(f"strategy ${sv:,.2f} vs basket ${bv:,.2f}")
