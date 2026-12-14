@@ -1,13 +1,13 @@
 # Coinbase paper trader · RSI dip-buying
 
-Updated 2026-12-13 13:32 UTC, prices as of 2026-12-13 12:00 UTC. Paper only: no account, no real orders.
+Updated 2026-12-14 14:18 UTC, prices as of 2026-12-14 13:00 UTC. Paper only: no account, no real orders.
 
 Rule: buy a coin when its daily RSI(14) closes below 25, sell when it closes above 65. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-11-03 23:31 UTC.
 
 | | RSI dip-buying | Buy-and-hold basket |
 |---|---|---|
-| Value now | $912.05 | $648.93 |
-| Change | -8.8% | -35.1% |
+| Value now | $909.46 | $647.49 |
+| Change | -9.1% | -35.3% |
 | Cash | $166.82 | $0.00 |
 | Coins held | 16 of 18 | 18 |
 | Closed trades | 0 | — |
@@ -16,22 +16,22 @@ Rule: buy a coin when its daily RSI(14) closes below 25, sell when it closes abo
 
 | Coin | Bought at | Now | Change | RSI now |
 |---|---|---|---|---|
-| AAVE | $76.98 | $89.95 | +16.8% | RSI 42 |
-| ADA | $0.14626 | $0.12343 | -15.6% | RSI 31 |
-| ATOM | $0.9804 | $0.9808 | +0.0% | RSI 33 |
-| AVAX | $5.453 | $5.802 | +6.4% | RSI 35 |
-| BCH | $199.33 | $184.95 | -7.2% | RSI 41 |
-| BTC | $68,262.7 | $47,739.3 | -30.1% | RSI 32 |
-| DOGE | $0.0568 | $0.04793 | -15.6% | RSI 34 |
-| DOT | $0.694 | $0.551 | -20.6% | RSI 30 |
-| ETH | $1,930.18 | $1,471.93 | -23.7% | RSI 35 |
-| LINK | $7.349 | $7.201 | -2.0% | RSI 30 |
-| LTC | $40.629 | $40.236 | -1.0% | RSI 47 |
-| SHIB | $3.79e-06 | $3.25e-06 | -14.2% | RSI 36 |
-| SOL | $83.04 | $57.5 | -30.8% | RSI 31 |
-| SUI | $0.5631 | $0.5819 | +3.3% | RSI 33 |
-| XLM | $0.10594 | $0.124499 | +17.5% | RSI 46 |
-| XRP | $1.0506 | $0.7824 | -25.5% | RSI 31 |
+| AAVE | $76.98 | $90.09 | +17.0% | RSI 43 |
+| ADA | $0.14626 | $0.12395 | -15.3% | RSI 31 |
+| ATOM | $0.9804 | $0.9882 | +0.8% | RSI 32 |
+| AVAX | $5.453 | $5.713 | +4.8% | RSI 36 |
+| BCH | $199.33 | $186 | -6.7% | RSI 42 |
+| BTC | $68,262.7 | $46,857.8 | -31.4% | RSI 32 |
+| DOGE | $0.0568 | $0.04758 | -16.2% | RSI 35 |
+| DOT | $0.694 | $0.5647 | -18.6% | RSI 35 |
+| ETH | $1,930.18 | $1,451.69 | -24.8% | RSI 36 |
+| LINK | $7.349 | $7.225 | -1.7% | RSI 32 |
+| LTC | $40.629 | $39.64 | -2.4% | RSI 48 |
+| SHIB | $3.79e-06 | $3.26e-06 | -14.0% | RSI 38 |
+| SOL | $83.04 | $57.56 | -30.7% | RSI 32 |
+| SUI | $0.5631 | $0.5802 | +3.0% | RSI 33 |
+| XLM | $0.10594 | $0.121739 | +14.9% | RSI 46 |
+| XRP | $1.0506 | $0.7756 | -26.2% | RSI 33 |
 
 ## Watch list (RSI now)
 
@@ -39,24 +39,24 @@ Closest to a buy signal first.
 
 | Coin | RSI | Price |
 |---|---|---|
-| DOT | 30 | $0.551 |
-| LINK | 30 | $7.201 |
-| ADA | 31 | $0.12343 |
-| SOL | 31 | $57.5 |
-| XRP | 31 | $0.7824 |
-| BTC | 32 | $47,739.3 |
-| UNI | 32 | $3.9217 |
-| NEAR | 33 | $2.5065 |
-| ATOM | 33 | $0.9808 |
-| SUI | 33 | $0.5819 |
-| DOGE | 34 | $0.04793 |
-| ETH | 35 | $1,471.93 |
-| AVAX | 35 | $5.802 |
-| SHIB | 36 | $3.25e-06 |
-| BCH | 41 | $184.95 |
-| AAVE | 42 | $89.95 |
-| XLM | 46 | $0.124499 |
-| LTC | 47 | $40.236 |
+| ADA | 31 | $0.12395 |
+| LINK | 32 | $7.225 |
+| SOL | 32 | $57.56 |
+| ATOM | 32 | $0.9882 |
+| BTC | 32 | $46,857.8 |
+| XRP | 33 | $0.7756 |
+| SUI | 33 | $0.5802 |
+| NEAR | 34 | $2.498 |
+| DOGE | 35 | $0.04758 |
+| DOT | 35 | $0.5647 |
+| ETH | 36 | $1,451.69 |
+| AVAX | 36 | $5.713 |
+| UNI | 37 | $4.022 |
+| SHIB | 38 | $3.26e-06 |
+| BCH | 42 | $186 |
+| AAVE | 43 | $90.09 |
+| XLM | 46 | $0.121739 |
+| LTC | 48 | $39.64 |
 
 ## Recent trades
 
