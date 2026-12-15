@@ -1,13 +1,13 @@
 # Coinbase paper trader · Trend-aware RSI dip-buying
 
-Updated 2026-12-14 14:18 UTC, prices as of 2026-12-14 13:00 UTC. Paper only: no account, no real orders.
+Updated 2026-12-15 19:36 UTC, prices as of 2026-12-15 18:00 UTC. Paper only: no account, no real orders.
 
 Rule: buy a coin when its daily RSI(14) closes below 25, or below 20 if the coin is under its 200-day average (a downtrend); sell when RSI closes above 65. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-12-11 04:40 UTC.
 
 | | Trend-aware RSI dip-buying | Buy-and-hold basket |
 |---|---|---|
-| Value now | $1,000.00 | $1,006.18 |
-| Change | +0.0% | +0.6% |
+| Value now | $1,000.00 | $969.43 |
+| Change | +0.0% | -3.1% |
 | Cash | $1,000.00 | $0.00 |
 | Coins held | 0 of 18 | 18 |
 | Closed trades | 0 | — |
@@ -24,24 +24,24 @@ Buy line is 25 in an uptrend, 20 in a downtrend (under the 200-day average). Clo
 
 | Coin | RSI | Trend | Buy line | Price |
 |---|---|---|---|---|
-| ADA | 31 | down | 20 | $0.12395 |
-| LINK | 32 | down | 20 | $7.225 |
-| SOL | 32 | down | 20 | $57.56 |
-| ATOM | 32 | down | 20 | $0.9882 |
-| BTC | 32 | down | 20 | $46,857.8 |
-| XRP | 33 | down | 20 | $0.7756 |
-| SUI | 33 | down | 20 | $0.5802 |
-| NEAR | 34 | down | 20 | $2.498 |
-| DOGE | 35 | down | 20 | $0.04758 |
-| DOT | 35 | down | 20 | $0.5647 |
-| ETH | 36 | down | 20 | $1,451.69 |
-| AVAX | 36 | down | 20 | $5.713 |
-| UNI | 37 | down | 20 | $4.022 |
-| SHIB | 38 | down | 20 | $3.26e-06 |
-| BCH | 42 | down | 20 | $186 |
-| AAVE | 43 | down | 20 | $90.09 |
-| XLM | 46 | down | 20 | $0.121739 |
-| LTC | 48 | down | 20 | $39.64 |
+| ADA | 27 | down | 20 | $0.12082 |
+| LINK | 29 | down | 20 | $7.044 |
+| XRP | 29 | down | 20 | $0.7512 |
+| ATOM | 29 | down | 20 | $0.9297 |
+| BTC | 30 | down | 20 | $45,308.1 |
+| SUI | 30 | down | 20 | $0.543 |
+| NEAR | 30 | down | 20 | $2.3159 |
+| SOL | 30 | down | 20 | $55.81 |
+| ETH | 31 | down | 20 | $1,401.6 |
+| DOGE | 31 | down | 20 | $0.045 |
+| DOT | 33 | down | 20 | $0.5396 |
+| AVAX | 33 | down | 20 | $5.573 |
+| SHIB | 35 | down | 20 | $3.14e-06 |
+| UNI | 35 | down | 20 | $3.8873 |
+| BCH | 39 | down | 20 | $180.52 |
+| AAVE | 40 | down | 20 | $86.36 |
+| XLM | 42 | down | 20 | $0.11848 |
+| LTC | 47 | down | 20 | $39.797 |
 
 ## Recent trades
 
