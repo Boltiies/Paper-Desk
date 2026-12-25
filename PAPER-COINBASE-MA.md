@@ -1,13 +1,13 @@
 # Coinbase paper trader · Moving-average cross
 
-Updated 2026-12-24 06:15 UTC, prices as of 2026-12-24 05:00 UTC. Paper only: no account, no real orders.
+Updated 2026-12-25 06:12 UTC, prices as of 2026-12-25 05:00 UTC. Paper only: no account, no real orders.
 
 Rule: hold a coin while its 10-day moving average is above its 50-day moving average; sell when it drops below. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-11-08 00:25 UTC.
 
 | | Moving-average cross | Buy-and-hold basket |
 |---|---|---|
-| Value now | $1,000.00 | $683.15 |
-| Change | +0.0% | -31.7% |
+| Value now | $1,000.00 | $699.13 |
+| Change | +0.0% | -30.1% |
 | Cash | $1,000.00 | $0.00 |
 | Coins held | 0 of 18 | 18 |
 | Closed trades | 0 | — |
@@ -24,24 +24,24 @@ Positive means uptrend (held), negative means downtrend (not held). Closest to f
 
 | Coin | Gap | Price |
 |---|---|---|
-| LTC | -3.0% | $42.27 |
-| AAVE | -8.7% | $92.5 |
-| XLM | -9.6% | $0.115373 |
-| BCH | -11.5% | $183.44 |
-| AVAX | -12.4% | $5.862 |
-| SHIB | -12.5% | $3.2e-06 |
-| ADA | -12.8% | $0.12866 |
-| ETH | -13.0% | $1,542.78 |
-| LINK | -13.4% | $7.764 |
-| UNI | -14.3% | $4.4314 |
-| DOGE | -15.0% | $0.05006 |
-| SUI | -15.3% | $0.5725 |
-| DOT | -15.5% | $0.5586 |
-| XRP | -15.9% | $0.7846 |
-| SOL | -16.6% | $59.55 |
-| ATOM | -18.6% | $0.9476 |
-| BTC | -20.7% | $47,688.3 |
-| NEAR | -23.1% | $2.2204 |
+| LTC | -1.6% | $42.57 |
+| AAVE | -7.2% | $94.97 |
+| XLM | -8.9% | $0.12038 |
+| BCH | -10.5% | $186.22 |
+| AVAX | -11.0% | $5.976 |
+| ETH | -11.0% | $1,573.23 |
+| ADA | -11.1% | $0.13238 |
+| LINK | -11.5% | $7.931 |
+| SHIB | -11.5% | $3.25e-06 |
+| UNI | -11.8% | $4.5165 |
+| DOGE | -13.4% | $0.05048 |
+| SUI | -13.9% | $0.5893 |
+| DOT | -14.2% | $0.563 |
+| XRP | -14.2% | $0.8168 |
+| SOL | -15.0% | $61.7 |
+| ATOM | -17.7% | $0.9652 |
+| BTC | -19.3% | $49,664.9 |
+| NEAR | -22.3% | $2.2736 |
 
 ## Recent trades
 
