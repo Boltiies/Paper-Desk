@@ -1,13 +1,13 @@
 # Coinbase paper trader · Trend-aware RSI dip-buying
 
-Updated 2026-12-27 05:53 UTC, prices as of 2026-12-27 04:00 UTC. Paper only: no account, no real orders.
+Updated 2026-12-28 06:46 UTC, prices as of 2026-12-28 05:00 UTC. Paper only: no account, no real orders.
 
 Rule: buy a coin when its daily RSI(14) closes below 25, or below 20 if the coin is under its 200-day average (a downtrend); sell when RSI closes above 65. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-12-11 04:40 UTC.
 
 | | Trend-aware RSI dip-buying | Buy-and-hold basket |
 |---|---|---|
-| Value now | $1,000.00 | $1,017.74 |
-| Change | +0.0% | +1.8% |
+| Value now | $1,000.00 | $1,000.69 |
+| Change | +0.0% | +0.1% |
 | Cash | $1,000.00 | $0.00 |
 | Coins held | 0 of 18 | 18 |
 | Closed trades | 0 | — |
@@ -24,24 +24,24 @@ Buy line is 25 in an uptrend, 20 in a downtrend (under the 200-day average). Clo
 
 | Coin | RSI | Trend | Buy line | Price |
 |---|---|---|---|---|
-| NEAR | 36 | down | 20 | $2.2251 |
-| DOT | 38 | down | 20 | $0.537 |
-| ATOM | 39 | down | 20 | $0.9321 |
-| SHIB | 42 | down | 20 | $3.14e-06 |
-| AVAX | 43 | down | 20 | $5.707 |
-| SUI | 43 | down | 20 | $0.5649 |
-| ADA | 43 | down | 20 | $0.12628 |
-| XLM | 44 | down | 20 | $0.114708 |
-| SOL | 45 | down | 20 | $59.87 |
-| DOGE | 45 | down | 20 | $0.04841 |
-| BCH | 47 | down | 20 | $185.35 |
-| XRP | 47 | down | 20 | $0.8016 |
-| LINK | 48 | down | 20 | $7.765 |
-| BTC | 48 | down | 20 | $49,159.7 |
-| AAVE | 52 | down | 20 | $94.35 |
-| ETH | 52 | down | 20 | $1,576.48 |
-| LTC | 53 | down | 20 | $41.684 |
-| UNI | 55 | down | 20 | $4.488 |
+| NEAR | 34 | down | 20 | $2.1383 |
+| DOT | 36 | down | 20 | $0.5258 |
+| ATOM | 37 | down | 20 | $0.91 |
+| ADA | 40 | down | 20 | $0.12373 |
+| SHIB | 41 | down | 20 | $3.08e-06 |
+| AVAX | 41 | down | 20 | $5.614 |
+| SUI | 42 | down | 20 | $0.557 |
+| XLM | 42 | down | 20 | $0.11172 |
+| DOGE | 43 | down | 20 | $0.04758 |
+| XRP | 45 | down | 20 | $0.7794 |
+| SOL | 45 | down | 20 | $59.09 |
+| LINK | 46 | down | 20 | $7.606 |
+| BCH | 47 | down | 20 | $182.5 |
+| BTC | 48 | down | 20 | $48,366 |
+| AAVE | 51 | down | 20 | $93.43 |
+| LTC | 51 | down | 20 | $41.553 |
+| ETH | 52 | down | 20 | $1,555.7 |
+| UNI | 55 | down | 20 | $4.5026 |
 
 ## Recent trades
 
