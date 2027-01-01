@@ -1,22 +1,23 @@
 # Coinbase paper trader · Moving-average cross
 
-Updated 2026-12-31 06:34 UTC, prices as of 2026-12-31 05:00 UTC. Paper only: no account, no real orders.
+Updated 2027-01-01 07:02 UTC, prices as of 2027-01-01 06:00 UTC. Paper only: no account, no real orders.
 
 Rule: hold a coin while its 10-day moving average is above its 50-day moving average; sell when it drops below. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-11-08 00:25 UTC.
 
 | | Moving-average cross | Buy-and-hold basket |
 |---|---|---|
-| Value now | $999.14 | $696.87 |
-| Change | -0.1% | -30.3% |
-| Cash | $944.44 | $0.00 |
-| Coins held | 1 of 18 | 18 |
+| Value now | $996.47 | $674.89 |
+| Change | -0.4% | -32.5% |
+| Cash | $889.06 | $0.00 |
+| Coins held | 2 of 18 | 18 |
 | Closed trades | 0 | — |
 
 ## Holdings
 
 | Coin | Bought at | Now | Change | 10d vs 50d average |
 |---|---|---|---|---|
-| LTC | $41.684 | $41.436 | -0.6% | +0.1% |
+| LTC | $41.684 | $39.807 | -4.5% | +0.2% |
+| UNI | $4.8261 | $4.8261 | +0.0% | +1.2% |
 
 ## Watch list (10-day vs 50-day average)
 
@@ -24,27 +25,28 @@ Positive means uptrend (held), negative means downtrend (not held). Closest to f
 
 | Coin | Gap | Price |
 |---|---|---|
-| LTC | +0.1% | $41.436 |
-| UNI | -0.6% | $4.9862 |
-| AAVE | -1.3% | $98.23 |
-| ETH | -3.0% | $1,652.56 |
-| BCH | -5.5% | $191.36 |
-| LINK | -6.3% | $7.83 |
-| DOGE | -7.6% | $0.0482 |
-| ADA | -7.7% | $0.12919 |
-| XLM | -7.7% | $0.110043 |
-| SOL | -7.9% | $61.25 |
-| AVAX | -8.4% | $5.756 |
-| SHIB | -8.6% | $3.08e-06 |
-| XRP | -8.6% | $0.7676 |
-| SUI | -9.6% | $0.5702 |
-| BTC | -10.3% | $51,350.3 |
-| DOT | -11.5% | $0.5485 |
-| ATOM | -14.8% | $0.9624 |
-| NEAR | -18.4% | $2.6181 |
+| LTC | +0.2% | $39.807 |
+| AAVE | -0.5% | $94.19 |
+| UNI | +1.2% | $4.8261 |
+| ETH | -1.7% | $1,600.26 |
+| BCH | -4.7% | $184.02 |
+| LINK | -6.1% | $7.436 |
+| SOL | -6.9% | $60.14 |
+| ADA | -7.2% | $0.12538 |
+| DOGE | -7.2% | $0.04645 |
+| XLM | -7.6% | $0.106577 |
+| AVAX | -7.9% | $5.54 |
+| XRP | -8.1% | $0.7424 |
+| SHIB | -8.3% | $2.98e-06 |
+| BTC | -8.7% | $49,328.8 |
+| SUI | -9.0% | $0.5531 |
+| DOT | -11.0% | $0.5307 |
+| ATOM | -13.6% | $0.9576 |
+| NEAR | -16.6% | $2.5995 |
 
 ## Recent trades
 
 | When | Action | Coin | Gap | Price | Result |
 |---|---|---|---|---|---|
+| 2027-01-01 07:02 | buy | UNI | +1.1% | $4.8261 | $55.39 |
 | 2026-12-27 05:53 | buy | LTC | +0.1% | $41.684 | $55.56 |
