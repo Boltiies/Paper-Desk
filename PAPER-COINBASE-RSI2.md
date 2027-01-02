@@ -1,13 +1,13 @@
 # Coinbase paper trader · Trend-aware RSI dip-buying
 
-Updated 2027-01-01 07:02 UTC, prices as of 2027-01-01 06:00 UTC. Paper only: no account, no real orders.
+Updated 2027-01-02 06:33 UTC, prices as of 2027-01-02 05:00 UTC. Paper only: no account, no real orders.
 
 Rule: buy a coin when its daily RSI(14) closes below 25, or below 20 if the coin is under its 200-day average (a downtrend); sell when RSI closes above 65. Each coin gets an equal slot. Every trade pays 0.95%. Started 2026-12-11 04:40 UTC.
 
 | | Trend-aware RSI dip-buying | Buy-and-hold basket |
 |---|---|---|
-| Value now | $1,000.00 | $1,010.71 |
-| Change | +0.0% | +1.1% |
+| Value now | $1,000.00 | $960.45 |
+| Change | +0.0% | -4.0% |
 | Cash | $1,000.00 | $0.00 |
 | Coins held | 0 of 18 | 18 |
 | Closed trades | 0 | — |
@@ -24,24 +24,24 @@ Buy line is 25 in an uptrend, 20 in a downtrend (under the 200-day average). Clo
 
 | Coin | RSI | Trend | Buy line | Price |
 |---|---|---|---|---|
-| SHIB | 33 | down | 20 | $2.98e-06 |
-| XLM | 35 | down | 20 | $0.106577 |
-| XRP | 37 | down | 20 | $0.7424 |
-| DOT | 37 | down | 20 | $0.5307 |
-| AVAX | 39 | down | 20 | $5.54 |
-| SUI | 40 | down | 20 | $0.5531 |
-| DOGE | 40 | down | 20 | $0.04645 |
-| LINK | 42 | down | 20 | $7.436 |
-| ADA | 43 | down | 20 | $0.12538 |
-| ATOM | 44 | down | 20 | $0.9576 |
-| LTC | 45 | down | 20 | $39.807 |
-| SOL | 45 | down | 20 | $60.14 |
-| BCH | 46 | down | 20 | $184.02 |
-| BTC | 48 | down | 20 | $49,328.8 |
-| NEAR | 50 | down | 20 | $2.5995 |
-| AAVE | 51 | down | 20 | $94.19 |
-| ETH | 54 | down | 20 | $1,600.26 |
-| UNI | 59 | down | 20 | $4.8261 |
+| SHIB | 32 | down | 20 | $2.89e-06 |
+| XLM | 33 | down | 20 | $0.103237 |
+| DOT | 35 | down | 20 | $0.495 |
+| DOGE | 35 | down | 20 | $0.0437 |
+| XRP | 36 | down | 20 | $0.7182 |
+| AVAX | 36 | down | 20 | $5.316 |
+| SUI | 37 | down | 20 | $0.5215 |
+| ATOM | 38 | down | 20 | $0.8729 |
+| LINK | 39 | down | 20 | $7.093 |
+| ADA | 40 | down | 20 | $0.11884 |
+| LTC | 42 | down | 20 | $38.231 |
+| SOL | 43 | down | 20 | $57.37 |
+| BTC | 43 | down | 20 | $46,819.1 |
+| BCH | 44 | down | 20 | $176.1 |
+| AAVE | 47 | down | 20 | $90.81 |
+| ETH | 49 | down | 20 | $1,524.61 |
+| NEAR | 54 | down | 20 | $2.4533 |
+| UNI | 54 | down | 20 | $4.5059 |
 
 ## Recent trades
 
